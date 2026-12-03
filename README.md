@@ -1,9 +1,26 @@
 # allison-agy-workflow-skill
 
-A portable Antigravity (AGY) skill package capturing a structured workflow for:
-1. **Solving technical issues** (root-cause isolation, economical code reading, clean fixes, strict post-edit verification)
-2. **Researching ideas** (parallel exploration, design/architecture benchmarking, option synthesis)
-3. **Orchestrating installed skills** (routing domain work to specialized AGY skills instead of starting from scratch)
+A production-ready Antigravity (AGY) skill package and operator handbook built around a disciplined engineering workflow:
+
+1. **Structured Issue Solving** — Locate before reading, reproduce and isolate root causes, apply minimal non-duplicative fixes, and verify against real test/build output after the final edit.
+2. **Evidence-Based Idea Research** — Fan out discovery across codebase context, web documentation, and curated design galleries, then synthesize concrete options with trade-offs before building.
+3. **Skill & CLI Orchestration** — Route domain work to specialized installed AGY skills and pair them with `agy` CLI features and slash commands (`/goal`, `/plan`, `/learn`, `/boost`, `/swarm`, etc.) for maximum leverage.
+
+---
+
+## Table of Contents
+
+- [Repository Layout](#repository-layout)
+- [Installation](#installation)
+- [How `allison-workflow` Works](#how-allison-workflow-works)
+- [Mastering the Antigravity CLI (`agy`)](#mastering-the-antigravity-cli-agy)
+  - [Interactive Slash Commands](#interactive-slash-commands)
+  - [Recommended Command Combinations](#recommended-command-combinations)
+  - [Essential CLI Flags & Subcommands](#essential-cli-flags--subcommands)
+  - [Configuration & Customization Precedence](#configuration--customization-precedence)
+- [Installed Skills Reference](#installed-skills-reference)
+
+---
 
 ## Repository Layout
 
@@ -21,9 +38,11 @@ allison-agy-workflow-skill/
             └── skill-catalog.md
 ```
 
+---
+
 ## Installation
 
-### Global install (available across all workspaces)
+### Global Install (Recommended — Available Across All Workspaces)
 
 Run the install script to symlink `allison-workflow` into `~/.gemini/skills/` and `~/.agents/skills/`:
 
@@ -31,19 +50,113 @@ Run the install script to symlink `allison-workflow` into `~/.gemini/skills/` an
 ./scripts/install.sh
 ```
 
-Or copy/symlink manually:
+Or link it manually:
 
 ```bash
 ln -s "$(pwd)/skills/allison-workflow" "$HOME/.gemini/skills/allison-workflow"
 ```
 
-### Project-local install
+### Project-Local Install (Team / Repo-Scoped)
 
-Copy `skills/allison-workflow` into `<your-repo>/.agents/skills/allison-workflow`.
+Copy `skills/allison-workflow` into `<your-repo>/.agents/skills/allison-workflow` and commit it to version control so every contributor on the repository automatically inherits the workflow.
 
-## Updating the Workflow
+### Updating the Workflow
 
-Edit `skills/allison-workflow/SKILL.md` (core loop) or `skills/allison-workflow/references/` (playbooks & skill routing), then commit and push.
+Edit [SKILL.md](skills/allison-workflow/SKILL.md) (core operating loop) or [references/](skills/allison-workflow/references/) (playbooks and skill routing), then commit and push.
+
+---
+
+## How `allison-workflow` Works
+
+1. **Triage & Route First**: Every non-trivial request is classified as either a **Bug/Issue** or an **Idea/Exploration/Build**. Before writing bespoke code, the agent checks [skill-catalog.md](skills/allison-workflow/references/skill-catalog.md) and loads any matching domain skill.
+2. **Economical Code Reading**: Instead of dumping whole files into context, the agent searches for exact symbols/errors (`rg -n`), reads targeted line ranges, and delegates broad exploration to a read-only `research` subagent.
+3. **Strict Verification**: Fixes are only reported as passing after running the relevant tests, linters, or build commands *after the final edit* and observing the real output.
+4. **Honest Reporting**: Only directly observed file paths, symbol names, behaviors, and command outputs are reported.
+
+---
+
+## Mastering the Antigravity CLI (`agy`)
+
+The Antigravity CLI (`agy`) is a terminal-first interface for fast, scriptable, and interactive agent workflows. Knowing *which* slash command or CLI flag to reach for turns multi-hour tasks into predictable runs.
+
+### Interactive Slash Commands
+
+Type `/` inside an interactive `agy` session to invoke specialized modes and workflows:
+
+| Command | What It Does | When to Use It |
+| :--- | :--- | :--- |
+| **`/goal`** | Puts the agent into an extra-thorough, persistent execution mode where it keeps working until the stated objective is completely achieved and verified. | Long-running tasks (e.g., overnight migrations, full feature builds, multi-file refactors) where you do not want the agent to stop halfway. |
+| **`/learn`** | Captures a correction, project convention, or complex setup you just solved and persists it as durable guidance for future sessions. | Right after you correct the agent's behavior, finish a tricky environment setup, or establish a pattern you never want to re-explain. |
+| **`/plan`** | Forces structured, step-by-step architectural and implementation planning before any code is modified. | Complex tasks with multiple moving parts, database migrations, or cross-cutting changes where jumping straight into edits is risky. |
+| **`/grill-me`** | Runs an interactive requirements and design interview, asking targeted questions to surface edge cases and resolve design decisions upfront. | When an idea is still fuzzy, or before building a new product/feature where alignment on trade-offs saves rework. |
+| **`/boost`** | Activates deep reasoning, strategic planning, multiple perspectives, and rigorous verification. | High-stakes engineering problems, subtle concurrency/architecture bugs, or deep technical research. |
+| **`/teamwork`** | Spawns and coordinates a team of autonomous agents working together on a large objective. | Large multi-module projects that benefit from parallel ownership (e.g., backend + frontend + tests). |
+| **`/swarm`** | Runs multiple parallel agents collaborating on a shared message board with live status and overview tracking. | Work that cleanly shards into independent slices or needs a separate verifier/reviewer pass. |
+| **`/schedule`** | Schedules a one-time reminder/timer or a recurring cron-based instruction. | Polling, periodic checks, or delayed follow-ups without manual babysitting. |
+| **`/automation`** | Interactive builder for creating persistent background scheduled automations (e.g., daily summaries, weekly reports). | Standing recurring tasks you want Antigravity to run automatically on a schedule. |
+| **`/browser`** | Engages browser automation for live web browsing, searching, and interacting with web apps. | Testing local UI, inspecting live reference sites, or verifying rendered behavior in a real browser. |
+| **`/compact`** | Summarizes and compresses the current conversation history to free up context window space without losing key decisions. | Long sessions that are starting to accumulate tool logs and file reads, before moving to the next phase. |
+| **`/plugin`** | Opens plugin management to install, enable, disable, or create namespaced bundles of skills, rules, and MCP servers. | Packaging or toggling a cohesive set of customizations as a single unit. |
+| **`/help`** | Lists all available slash commands and shortcuts in the current CLI session. | Quick discovery of built-in and custom commands. |
+| **`/exit`** / **`/quit`** | Cleanly exits the `agy` CLI session (or press `Ctrl+D` twice). | Ending a terminal session. |
+
+### Recommended Command Combinations
+
+- **New Feature from Scratch**: `/grill-me` (align on specs) -> `/plan` (lock the architecture) -> `/goal` (execute end-to-end) -> `/learn` (save new conventions).
+- **Hard Production Bug**: `/boost` (deep root-cause analysis) -> fix & verify -> `/learn` (prevent recurrence).
+- **Large Multi-File Initiative**: `/plan` -> `/teamwork` or `/swarm` -> `/compact` between milestones.
+- **UI & Frontend Build**: `/browser` + `design-taste-frontend` / `21st-ui-build` -> visual inspection loop.
+
+### Essential CLI Flags & Subcommands
+
+Run `agy --help` for the full reference. The most high-leverage flags and subcommands in daily engineering work are:
+
+#### Session & Execution Flags
+
+```bash
+# Continue your most recent conversation
+agy -c
+
+# Resume a specific conversation by ID
+agy --resume <conversation-id>
+
+# Run a single non-interactive prompt and print the result (great for scripts/CI)
+agy -p "Summarize failing tests in ./logs" --output-format json
+
+# Start with an initial prompt and stay in interactive mode
+agy -i "Audit auth middleware for edge cases"
+
+# Control agent autonomy mode (accept-edits | auto | plan)
+agy --mode plan
+
+# Set reasoning effort for the session (low | medium | high | xhigh | max)
+agy --effort high
+
+# Add extra workspace directories and isolate terminal commands in a sandbox
+agy --add-dir ../shared-lib --sandbox
+```
+
+#### Useful Subcommands
+
+| Subcommand | Purpose |
+| :--- | :--- |
+| **`agy mcp`** | Manage MCP servers (`add`, `remove`, `list`, `enable`, `disable`). |
+| **`agy plugin`** | Manage plugins (`install`, `uninstall`, `list`, `enable`, `disable`). |
+| **`agy conversations`** | List, clean, or compact saved local conversations. |
+| **`agy models`** | List available models for `--model`. |
+| **`agy usage`** | Check account quota usage. |
+| **`agy remote-control`** | Start, inspect, or stop the remote-control background daemon. |
+| **`agy update`** | Update the `agy` CLI to the latest release. |
+
+### Configuration & Customization Precedence
+
+- **CLI Settings**: Stored in `~/.gemini/antigravity-cli/settings.json`.
+- **Discovery Priority (highest to lowest)**:
+  1. **Workspace Project** (`.agents/`, `GEMINI.md`, `AGENTS.md` walking up from CWD to repo root)
+  2. **Declared Workspace Configs** (`skills.json`, `plugins.json`)
+  3. **Global Discovery** (`~/.gemini/config/`, `~/.gemini/skills/`)
+  4. **Built-in Customizations** (bundled Antigravity skills)
+  5. **Global Declared Configs**
 
 ---
 
