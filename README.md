@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/pfp.jpg" alt="allison-agy-workflow-skill" width="140" />
+</p>
+
 # allison-agy-workflow-skill
 
 A production-ready Antigravity (AGY) skill package and operator handbook built around a disciplined engineering workflow:
@@ -28,6 +32,8 @@ A production-ready Antigravity (AGY) skill package and operator handbook built a
 allison-agy-workflow-skill/
 ├── README.md
 ├── .gitignore
+├── assets/
+│   └── pfp.jpg
 ├── scripts/
 │   └── install.sh
 └── skills/
