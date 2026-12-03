@@ -48,23 +48,31 @@ allison-agy-workflow-skill/
 
 ## Installation
 
-### Global Install (Recommended — Available Across All Workspaces)
+Anyone using Antigravity (`agy`) can install `allison-workflow` globally or per repository.
 
-Run the install script to symlink `allison-workflow` into `~/.gemini/skills/` and `~/.agents/skills/`:
+### Option 1: Install via Skills CLI (Recommended)
 
 ```bash
+npx skills add mallison031/allison-agy-workflow-skill
+```
+
+### Option 2: Clone & Global Symlink (Available Across All Workspaces)
+
+```bash
+git clone https://github.com/mallison031/allison-agy-workflow-skill.git
+cd allison-agy-workflow-skill
 ./scripts/install.sh
 ```
 
-Or link it manually:
+This symlinks `skills/allison-workflow` into both `~/.gemini/skills/allison-workflow` and `~/.agents/skills/allison-workflow`.
 
-```bash
-ln -s "$(pwd)/skills/allison-workflow" "$HOME/.gemini/skills/allison-workflow"
-```
-
-### Project-Local Install (Team / Repo-Scoped)
+### Option 3: Project-Local Install (Team / Repo-Scoped)
 
 Copy `skills/allison-workflow` into `<your-repo>/.agents/skills/allison-workflow` and commit it to version control so every contributor on the repository automatically inherits the workflow.
+
+### Verify Installation
+
+Start an `agy` session and confirm `allison-workflow` appears in your available skills, or ask the agent to activate `allison-workflow`.
 
 ### Updating the Workflow
 
